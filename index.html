@@ -5704,69 +5704,7 @@ body[data-fontsize="large"] .mood-cell { width: 36px; height: 36px; }
     <button class="quote-btn" onclick="newQuoteHabitsTable()">💡 اقتباس جديد</button>
   </div>
 
-  <!-- QUICK TASKS (TO-DO) -->
-  <div class="quick-tasks-section fade-up">
-    <div class="quick-tasks-header">
-      <div class="quick-tasks-title">
-        <div class="quick-tasks-title-icon">✅</div>
-        <div>
-          <div class="quick-tasks-title-text">قائمة المهام السريعة</div>
-          <div class="quick-tasks-title-sub">أمور تريد إنجازها — شطّبها عند الانتهاء</div>
-        </div>
-      </div>
-      <div class="quick-tasks-count-badge" id="qtCountBadge">0 / 0</div>
-    </div>
-
-    <div class="qt-add-row">
-      <input class="qt-input" id="qtInput" placeholder="أضف مهمة جديدة..." onkeydown="if(event.key==='Enter')addQuickTask()" oninput="_qtShowExpanded()" />
-      <button class="qt-add-btn" onclick="addQuickTask()">
-        <span style="font-size:1rem">＋</span> إضافة
-      </button>
-    </div>
-
-    <!-- Expanded options row (priority + due date) -->
-    <div class="qt-add-expanded" id="qtAddExpanded">
-      <span style="font-size:0.72rem;font-weight:700;color:var(--text-3)" id="qtPrioLabelTxt">الأولوية:</span>
-      <button class="qt-add-prio-btn sel-high" id="qtNewPrioHigh" onclick="setNewTaskPrio('high')">🔴 <span id="qtNewPrioHighTxt">عالية</span></button>
-      <button class="qt-add-prio-btn sel-med"  id="qtNewPrioMed"  onclick="setNewTaskPrio('med')">🟠 <span id="qtNewPrioMedTxt">متوسطة</span></button>
-      <button class="qt-add-prio-btn sel-low"  id="qtNewPrioLow"  onclick="setNewTaskPrio('low')">🟢 <span id="qtNewPrioLowTxt">منخفضة</span></button>
-      <button class="qt-add-prio-btn sel-none" id="qtNewPrioNone" onclick="setNewTaskPrio('none')" style="opacity:0.5">⬜ <span id="qtNewPrioNoneTxt">بلا</span></button>
-      <span style="font-size:0.72rem;font-weight:700;color:var(--text-3);margin-right:4px" id="qtDueLabelTxt">الموعد:</span>
-      <button class="qt-add-date-btn" id="qtNewDateBtn" onclick="document.getElementById('qtNewDateInput').showPicker?.() || document.getElementById('qtNewDateInput').click()">
-        📅 <span id="qtNewDateLabel">تاريخ</span>
-      </button>
-      <input type="date" id="qtNewDateInput" class="qt-due-input-hidden" onchange="_onNewDateChange(this.value)">
-    </div>
-
-    <div class="qt-progress-bar-wrap">
-      <div class="qt-progress-bar-fill" id="qtProgressBar" style="width:0%"></div>
-    </div>
-    <div class="qt-progress-text">
-      <span id="qtProgressText">لا توجد مهام بعد</span>
-      <button class="qt-clear-done-btn" onclick="clearDoneQuickTasks()">🗑 <span id="qtClearDoneTxt">حذف المنجزة</span></button>
-    </div>
-
-    <!-- Filters + Sort -->
-    <div class="qt-filters">
-      <button class="qt-filter-btn active" onclick="setQtFilter('all', this)" id="qtFilterAllBtn"><span id="qtFilterAllTxt">الكل</span></button>
-      <button class="qt-filter-btn" onclick="setQtFilter('pending', this)" id="qtFilterPendingBtn">⏳ <span id="qtFilterPendingTxt">المعلقة</span></button>
-      <button class="qt-filter-btn" onclick="setQtFilter('done', this)" id="qtFilterDoneBtn">✅ <span id="qtFilterDoneTxt">المنجزة</span></button>
-      <button class="qt-filter-btn" onclick="setQtFilter('overdue', this)" id="qtFilterOverdueBtn">🔴 <span id="qtFilterOverdueTxt">متأخرة</span></button>
-    </div>
-    <div class="qt-sort-row">
-      <span class="qt-sort-label" id="qtSortLabelTxt">ترتيب:</span>
-      <button class="qt-sort-btn active" id="qtsortManual"   onclick="setQtSort('manual',this)"><span id="qtSortManualTxt">يدوي</span></button>
-      <button class="qt-sort-btn" id="qtsortPrio"     onclick="setQtSort('prio',this)">🎯 <span id="qtSortPrioTxt">الأولوية</span></button>
-      <button class="qt-sort-btn" id="qtsortDue"      onclick="setQtSort('due',this)">📅 <span id="qtSortDueTxt">الموعد</span></button>
-      <button class="qt-sort-btn" id="qtsortCreated"  onclick="setQtSort('created',this)">🕐 <span id="qtSortCreatedTxt">الأحدث</span></button>
-    </div>
-
-    <div class="qt-list" id="qtList"></div>
-  </div>
-
-  <div class="weekly-analysis fade-up" id="weeklyAnalysis"></div>
-
-  <div class="weekly-grid fade-up" id="weeklyGrid"></div>
+  <div id="tkApp"></div>
 </div>
 
 <!-- PAGE: QUOTES -->
@@ -6584,44 +6522,7 @@ body[data-fontsize="large"] .mood-cell { width: 36px; height: 36px; }
     <div class="settings-section">
       <div class="settings-section-title" id="secNotif">🔔 الإشعارات والتذكيرات</div>
 
-      <div class="settings-item">
-        <div class="settings-item-left">
-          <div class="settings-item-icon sicon-blue">🔔</div>
-          <div>
-            <div class="settings-item-label" id="morningNotifLabel">تذكير صباحي</div>
-            <div class="settings-item-desc" id="morningNotifDesc">تذكير يومي ببداية العادات</div>
-          </div>
-        </div>
-        <label class="toggle">
-          <input type="checkbox" id="morningNotif" onchange="toggleNotif('morning',this.checked)">
-          <span class="toggle-slider"></span>
-        </label>
-      </div>
-
-      <div class="settings-item" id="morningTimeItem">
-        <div class="settings-item-left">
-          <div class="settings-item-icon sicon-yellow">⏰</div>
-          <div>
-            <div class="settings-item-label" id="morningTimeLabel">وقت التذكير الصباحي</div>
-            <div class="settings-item-desc"></div>
-          </div>
-        </div>
-        <input type="time" class="notif-time-input" id="morningTime" value="07:00">
-      </div>
-
-      <div class="settings-item">
-        <div class="settings-item-left">
-          <div class="settings-item-icon sicon-purple">🌙</div>
-          <div>
-            <div class="settings-item-label" id="eveningNotifLabel">تذكير مسائي</div>
-            <div class="settings-item-desc" id="eveningNotifDesc">مراجعة الإنجاز قبل النوم</div>
-          </div>
-        </div>
-        <label class="toggle">
-          <input type="checkbox" id="eveningNotif" onchange="toggleNotif('evening',this.checked)">
-          <span class="toggle-slider"></span>
-        </label>
-      </div>
+      <div id="ntSettingsMount"></div>
 
       <div class="settings-item">
         <div class="settings-item-left">
@@ -9235,7 +9136,7 @@ const ALL_DATA_FIELDS = [
   'habits','checks','moodData','waterData','sleepData','thoughtsData',
   'weeklyTasks','gymSchedule','gymExercises','gymLogs','quickTasks',
   'journalEntries','bodyWeightData','workoutNotesData','bmiSavedData',
-  'measurementsData','nutritionData','gamification','pomoLog','pomoStats','pomoNotes'
+  'measurementsData','nutritionData','gamification','pomoLog','pomoStats','pomoNotes','taskGroups'
 ];
 
 // FIX (race condition): save() تقبل الآن اسم الحقل المتغير اختيارياً.
@@ -9319,6 +9220,7 @@ async function _doFirestoreWrite(expectedUid, _retryCount) {
     gamification:     JSON.parse(JSON.stringify(gamification || { xp: 0, unlockedBadges: [] })),
     pomoLog:          JSON.parse(JSON.stringify((typeof pomoLog !== 'undefined' ? pomoLog : []) || [])),
     pomoStats:        JSON.parse(JSON.stringify((typeof pomoStats !== 'undefined' ? pomoStats : null) || { sessionCount: 0, todayFocusMins: 0, totalFocusMins: 0, dailyFocusMins: {} })),
+    taskGroups:       JSON.parse(JSON.stringify((typeof taskGroups !== 'undefined' && Array.isArray(taskGroups)) ? taskGroups : [])),
     pomoNotes:        (typeof pomoState !== 'undefined' && pomoState.currentNote) ? pomoState.currentNote : '',
   };
 
@@ -9483,6 +9385,7 @@ function _applyFirestoreData(d) {
   if ('bmiSavedData'     in d && d.bmiSavedData !== null)     bmiSavedData     = d.bmiSavedData;
   if ('measurementsData' in d && d.measurementsData !== null) measurementsData = d.measurementsData;
   if ('nutritionData'    in d && d.nutritionData !== null)    nutritionData    = d.nutritionData;
+  if ('taskGroups'       in d && Array.isArray(d.taskGroups) && d.taskGroups.length) taskGroups = d.taskGroups;
   if ('gamification'     in d && d.gamification !== null)     gamification     = Object.assign({ xp: 0, unlockedBadges: [] }, d.gamification);
   if ('pomoLog'          in d && d.pomoLog !== null)           pomoLog          = d.pomoLog;
   if ('pomoStats'        in d && d.pomoStats !== null) {
@@ -10515,7 +10418,7 @@ function confirmEditHabitModal() {
   const name = (inp.value || '').trim();
   if (!name) return;
   const h = habits.find(x => x.id === _editingHabitModalId);
-  if (h) { h.name = name; h.activeDays = [...editSelectedDays]; save(); }
+  if (h) { h.name = name; h.activeDays = [...editSelectedDays]; _saveImmediate('habits'); /* FIX: حفظ فوري لحقل العادات فقط */ }
   closeEditHabitModal();
   renderAll();
 }
@@ -19540,5 +19443,308 @@ renderWeekly = function() {
   }
 })();
 </script>
+<!-- ===== SMART NOTIFICATIONS (morning / midday / night) ===== -->
+<style>
+.nt-card{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:4px 0 10px;border:1px solid var(--border);border-radius:14px;background:var(--blue-50)}
+.nt-card .nt-ic{font-size:1.5rem}.nt-card .nt-tx{flex:1;font-size:.85rem;color:var(--text-2);line-height:1.5}
+.nt-card b{color:var(--text)}.nt-btn{border:none;border-radius:10px;padding:8px 14px;font-family:inherit;font-weight:700;font-size:.8rem;cursor:pointer;background:var(--blue-500);color:#fff}
+.nt-mini{border:1px solid var(--border);background:transparent;color:var(--text-2);border-radius:8px;padding:6px 9px;font-family:inherit;font-size:.72rem;cursor:pointer}
+.nt-mini:hover{border-color:var(--blue-500);color:var(--blue-500)}.nt-ctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.nt-note{font-size:.72rem;color:var(--text-3);line-height:1.6;padding:4px 4px 8px}.nt-ok{color:var(--green)}.nt-bad{color:var(--red)}
+</style>
+<script>
+(function () {
+  'use strict';
+  const SLOTS = ['morning', 'midday', 'night'];
+  const DEF = { morning: { on: false, time: '07:00' }, midday: { on: false, time: '13:00' }, night: { on: false, time: '21:00' } };
+  const GRACE = 180; // دقائق: لو فُتح التطبيق متأخراً ضمن هذه المدة يصل التذكير
+  const ICON = { morning: '☀️', midday: '🕐', night: '🌙' };
+  const lg = () => (typeof currentLang !== 'undefined' && currentLang) || 'ar';
+
+  const UI = {
+    ar: { title: 'الإشعارات الذكية', slots: { morning: ['تذكير الصباح', 'ملخّص يومك: عاداتك ومهامك'], midday: ['تذكير الظهيرة', 'متابعة المهام المتبقية'], night: ['تذكير المساء', 'ما بقي من عاداتك ومهامك'] },
+      off: 'الإشعارات غير مفعّلة على هذا الجهاز.', on: 'الإشعارات مفعّلة على هذا الجهاز.', denied: 'الإشعارات محظورة. فعّلها من إعدادات الموقع في المتصفح (أيقونة القفل ← الإشعارات).', unsup: 'هذا المتصفح لا يدعم الإشعارات.', ask: 'تفعيل', test: 'جرّب',
+      ios: 'على iPhone: أضف التطبيق إلى الشاشة الرئيسية أولاً ثم فعّل الإشعارات.', note: 'تصلك التذكيرات عندما يكون التطبيق مفتوحاً أو يعمل في الخلفية (يُفضّل تثبيته كتطبيق).', blocked: 'لم يتم السماح بالإشعارات' },
+    fr: { title: 'Notifications intelligentes', slots: { morning: ['Rappel du matin', 'Résumé : habitudes et tâches'], midday: ['Rappel de midi', 'Suivi des tâches restantes'], night: ['Rappel du soir', 'Ce qu’il reste à faire'] },
+      off: 'Notifications désactivées sur cet appareil.', on: 'Notifications activées sur cet appareil.', denied: 'Notifications bloquées. Autorise-les dans les réglages du site (icône cadenas).', unsup: 'Ce navigateur ne supporte pas les notifications.', ask: 'Activer', test: 'Tester',
+      ios: 'Sur iPhone : ajoute d’abord l’app à l’écran d’accueil.', note: 'Les rappels arrivent quand l’app est ouverte ou active en arrière-plan (idéalement installée).', blocked: 'Notifications refusées' },
+    en: { title: 'Smart notifications', slots: { morning: ['Morning reminder', 'Your day: habits and tasks'], midday: ['Midday reminder', 'Follow up on remaining tasks'], night: ['Evening reminder', 'What’s left of habits and tasks'] },
+      off: 'Notifications are off on this device.', on: 'Notifications are on for this device.', denied: 'Notifications are blocked. Allow them in the site settings (lock icon).', unsup: 'This browser doesn’t support notifications.', ask: 'Enable', test: 'Test',
+      ios: 'On iPhone: add the app to your Home Screen first, then enable notifications.', note: 'Reminders arrive while the app is open or running in the background (installing it works best).', blocked: 'Notifications not allowed' }
+  };
+
+  // ---- plural helpers ----
+  function cnt(n, k) {
+    const l = lg();
+    if (l === 'ar') { const f = k === 'h' ? ['عادة واحدة', 'عادتان', 'عادات', 'عادة'] : ['مهمة واحدة', 'مهمتان', 'مهام', 'مهمة'];
+      return n === 1 ? f[0] : n === 2 ? f[1] : n <= 10 ? n + ' ' + f[2] : n + ' ' + f[3]; }
+    if (l === 'fr') return n + ' ' + (k === 'h' ? 'habitude' : 'tâche') + (n > 1 ? 's' : '');
+    return n + ' ' + (k === 'h' ? 'habit' : 'task') + (n > 1 ? 's' : '');
+  }
+
+  // ---- live data snapshot (today, real date — independent of the month shown in the UI) ----
+  function snap() {
+    const n = new Date(), y = n.getFullYear(), m = n.getMonth(), d = n.getDate();
+    const hs = (habits || []).filter(h => isHabitActiveOnDate(h, y, m, d));
+    const ph = hs.filter(h => !checks[chkKeyFor(y, m, h.id, d)]);
+    let wn = 1; for (let i = 2; i <= d; i++) if (dayOfWeek(y, m, i) === 0) wn++;
+    const all = (quickTasks || []);
+    const rk = { high: 0, med: 1 };
+    const pt = all.filter(x => !x.done).sort((a, b) => (rk[a.priority] ?? 2) - (rk[b.priority] ?? 2));
+    const cut = s => { s = String(s || ''); return s.length > 40 ? s.slice(0, 38) + '…' : s; };
+    return { H: ph.length, T: pt.length, hn: cut(ph[0] && ph[0].name), tn: cut(pt[0] && pt[0].text), done: all.length - pt.length, total: hs.length };
+  }
+
+  // ---- message builder ----
+  function build(slot) {
+    const l = lg(), s = snap(), H = s.H, T = s.T, h = cnt(H, 'h'), t = cnt(T, 't');
+    const x = {
+      ar: { mT: '☀️ صباح الخير!', dT: '🕐 منتصف النهار', nT: '🌙 قبل أن ينتهي اليوم', and: ' و',
+        m0: 'يوم جديد وصفحة بيضاء — اكتب مهامك وخطّط ليومك.', m1: (a, f) => `يومك: ${a}. ابدأ بـ «${f}».`,
+        d1: (a, f, hh) => `ما زال لديك ${a} — أبرزها «${f}».` + (hh ? ` وبقيت ${hh} من عاداتك.` : ''),
+        d0: '🎯 لا توجد مهام معلّقة — اكتب مهام اليوم لتنهي يومك بإنجاز.', d0d: '👏 أنهيت كل مهامك! أضف مهمة جديدة لتستثمر بقية يومك.',
+        n1: a => `بقي لك ${a}. دقائق قليلة تكفي لتختم يومك بإنجاز.`, n2: (a, f) => `بقي لك ${a}: «${f}».`, n0: '🎉 أكملت كل عاداتك ومهامك اليوم. نوماً هنيئاً!' },
+      fr: { mT: '☀️ Bonjour !', dT: '🕐 Midi', nT: '🌙 Avant la fin de la journée', and: ' et ',
+        m0: 'Nouvelle journée — écris tes tâches et planifie-la.', m1: (a, f) => `Aujourd’hui : ${a}. Commence par « ${f} ».`,
+        d1: (a, f, hh) => `Il te reste ${a} — surtout « ${f} ».` + (hh ? ` Et ${hh} à cocher.` : ''),
+        d0: '🎯 Aucune tâche en attente — écris tes tâches du jour.', d0d: '👏 Toutes tes tâches sont faites ! Ajoute-en une pour la suite.',
+        n1: a => `Il te reste ${a}. Quelques minutes suffisent pour finir en beauté.`, n2: (a, f) => `Il te reste ${a} : « ${f} ».`, n0: '🎉 Tout est terminé aujourd’hui. Bonne nuit !' },
+      en: { mT: '☀️ Good morning!', dT: '🕐 Midday check-in', nT: '🌙 Before the day ends', and: ' and ',
+        m0: 'A fresh day — write down your tasks and plan it.', m1: (a, f) => `Today: ${a}. Start with “${f}”.`,
+        d1: (a, f, hh) => `You still have ${a} — mainly “${f}”.` + (hh ? ` Plus ${hh} to check off.` : ''),
+        d0: '🎯 No pending tasks — write today’s tasks to finish the day strong.', d0d: '👏 All tasks done! Add one more to use the rest of your day.',
+        n1: a => `${a} left. A few minutes is enough to close the day well.`, n2: (a, f) => `${a} left: “${f}”.`, n0: '🎉 Everything done today. Sleep well!' }
+    }[l] || null;
+    const both = H && T ? h + x.and + t : (H ? h : t);
+    if (slot === 'morning') return { title: x.mT, body: (H + T) === 0 && !s.total ? x.m0 : (H + T) === 0 ? x.m0 : x.m1(both, s.hn || s.tn) };
+    if (slot === 'midday') return { title: x.dT, body: T ? x.d1(t, s.tn, H ? h : '') : (s.done > 0 ? x.d0d : x.d0) };
+    if (!H && !T) return { title: x.nT, body: x.n0 };
+    return { title: x.nT, body: (H + T) > 1 && H && T ? x.n1(both) : x.n2(both, s.hn || s.tn) };
+  }
+
+  // ---- storage (device-local; never touches Firestore) ----
+  function persist() { try { settings._savedAt = Date.now(); const j = JSON.stringify(settings); _ls.setItem('hb2_settings', j); _cookieStore.set(j); } catch (e) {} }
+  function cfg() { settings.notify = settings.notify || {}; SLOTS.forEach(k => { settings.notify[k] = Object.assign({}, DEF[k], settings.notify[k]); }); return settings.notify; }
+  const dstr = (n = new Date()) => `${n.getFullYear()}-${n.getMonth() + 1}-${n.getDate()}`;
+  const getLast = () => { try { return JSON.parse(localStorage.getItem('hb2_notif_last') || '{}'); } catch (e) { return {}; } };
+  const setLast = o => { try { localStorage.setItem('hb2_notif_last', JSON.stringify(o)); } catch (e) {} };
+  const perm = () => ('Notification' in window) ? Notification.permission : 'unsupported';
+
+  let _ic;
+  function icon() {
+    if (_ic !== undefined) return _ic;
+    try {
+      const c = document.createElement('canvas'); c.width = c.height = 192; const x = c.getContext('2d');
+      const g = x.createLinearGradient(0, 0, 192, 192); g.addColorStop(0, settings.accent || '#3b82f6'); g.addColorStop(1, settings.accentDark || '#1d4ed8');
+      x.fillStyle = g; x.beginPath(); x.roundRect ? x.roundRect(0, 0, 192, 192, 44) : x.rect(0, 0, 192, 192); x.fill();
+      x.strokeStyle = '#fff'; x.lineWidth = 18; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(54, 100); x.lineTo(84, 130); x.lineTo(140, 66); x.stroke();
+      _ic = c.toDataURL('image/png');
+    } catch (e) { _ic = undefined; }
+    return _ic;
+  }
+
+  async function show(slot, title, body) {
+    const o = { body, tag: 'hb-' + slot + '-' + dstr(), icon: icon(), badge: icon(), dir: lg() === 'ar' ? 'rtl' : 'ltr', lang: lg(), data: { slot } };
+    if (perm() === 'granted') {
+      try { const n = new Notification(title, o); n.onclick = () => { window.focus(); n.close(); }; return true; } catch (e) {}
+      try { const r = await navigator.serviceWorker.getRegistration(); if (r) { await r.showNotification(title, o); return true; } } catch (e) {}
+    }
+    try { showToast(title + ' — ' + body); } catch (e) {}
+    return false;
+  }
+  const fire = slot => { const m = build(slot); return show(slot, m.title, m.body); };
+
+  function tick() {
+    if (!window._currentUser || !window._ntReady) return; // لا نُرسل قبل تحميل بيانات السحابة الحقيقية
+    const c = cfg(), last = getLast(), n = new Date(), ds = dstr(n), mins = n.getHours() * 60 + n.getMinutes();
+    SLOTS.forEach(k => {
+      if (!c[k].on || last[k] === ds) return;
+      const [hh, mm] = c[k].time.split(':').map(Number), t0 = hh * 60 + mm;
+      if (mins >= t0 && mins < t0 + GRACE) { last[k] = ds; setLast(last); fire(k); }
+    });
+  }
+
+  // ---- settings UI ----
+  function ui() {
+    const el = document.getElementById('ntSettingsMount'); if (!el) return;
+    const u = UI[lg()] || UI.ar, c = cfg(), p = perm();
+    const ios = /iphone|ipad/i.test(navigator.userAgent) && !(navigator.standalone || (matchMedia && matchMedia('(display-mode: standalone)').matches));
+    const st = p === 'granted' ? ['🔔', '<span class="nt-ok">' + u.on + '</span>', ''] : p === 'denied' ? ['🚫', '<span class="nt-bad">' + u.denied + '</span>', '']
+      : p === 'unsupported' ? ['⚠️', u.unsup, ''] : ['🔕', u.off, `<button class="nt-btn" onclick="ntAsk()">${u.ask}</button>`];
+    let h = `<div class="nt-card"><div class="nt-ic">${st[0]}</div><div class="nt-tx"><b>${u.title}</b><br>${st[1]}${ios ? '<br>' + u.ios : ''}</div>${st[2]}</div>`;
+    SLOTS.forEach(k => {
+      h += `<div class="settings-item"><div class="settings-item-left"><div class="settings-item-icon sicon-blue">${ICON[k]}</div><div>
+        <div class="settings-item-label">${u.slots[k][0]}</div><div class="settings-item-desc">${u.slots[k][1]}</div></div></div>
+        <div class="nt-ctl"><input type="time" class="notif-time-input" value="${c[k].time}" onchange="ntTime('${k}',this.value)">
+        <button class="nt-mini" onclick="ntTest('${k}')">${u.test}</button>
+        <label class="toggle"><input type="checkbox" ${c[k].on ? 'checked' : ''} onchange="ntSet('${k}',this.checked)"><span class="toggle-slider"></span></label></div></div>`;
+    });
+    el.innerHTML = h + `<div class="nt-note">${u.note}</div>`;
+  }
+
+  window.ntAsk = async function () {
+    if (perm() !== 'default') return ui();
+    try { await Notification.requestPermission(); } catch (e) {}
+    ui();
+  };
+  window.ntSet = async function (k, on) {
+    const c = cfg(), u = UI[lg()] || UI.ar;
+    if (on && perm() !== 'granted') {
+      if (perm() === 'default') { try { await Notification.requestPermission(); } catch (e) {} }
+      if (perm() !== 'granted') { c[k].on = false; ui(); try { showToast(u.blocked); } catch (e) {} return; }
+    }
+    c[k].on = on; persist(); ui();
+  };
+  window.ntTime = function (k, v) { if (!/^\d\d:\d\d$/.test(v)) return; cfg()[k].time = v; persist(); };
+  window.ntTest = async function (k) {
+    if (perm() === 'default') { try { await Notification.requestPermission(); } catch (e) {} ui(); }
+    fire(k);
+  };
+
+  // ---- wiring ----
+  const ro = window._revealApp;
+  window._revealApp = function () { const r = ro && ro.apply(this, arguments); window._ntReady = true; setTimeout(tick, 1500); return r; };
+  const sk = document.getElementById('skeletonScreen');
+  if (sk && /hid/.test(sk.className)) window._ntReady = true;
+  ['setLang', 'openSettings'].forEach(fn => { const o = window[fn]; if (typeof o === 'function') window[fn] = function () { const r = o.apply(this, arguments); try { ui(); } catch (e) {} return r; }; });
+  setInterval(tick, 20000);
+  ['visibilitychange', 'focus', 'pageshow', 'online'].forEach(ev => (ev === 'visibilitychange' ? document : window).addEventListener(ev, () => { if (!document.hidden) tick(); }));
+  ui();
+})();
+</script>
+
+<!-- ===== TASKS 2.0: areas → tasks → subtasks, Today view, focus, repeat ===== -->
+<style>
+.tk{--c:var(--blue-500)}.tk-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.tk-hd h2{margin:0;font-size:1.4rem;color:var(--text)}.tk-hd small{color:var(--text-3)}
+.tk-st{display:flex;gap:8px;flex-wrap:wrap}.tk-chip{padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--blue-50);font-size:.78rem;color:var(--text-2)}.tk-chip b{color:var(--text);font-family:'JetBrains Mono',monospace}
+.tk-bar{height:6px;border-radius:9px;background:var(--border);overflow:hidden;margin:2px 0 14px}.tk-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue-500),var(--green));transition:width .4s}
+.tk-add{border:1px solid var(--border);border-radius:16px;padding:12px;background:var(--blue-50);margin-bottom:14px}
+.tk-add input,.tk-add select,.tk-pn input,.tk-pn select,.tk-pn textarea,.tk-gm input{font-family:inherit;font-size:.82rem;color:var(--text);background:var(--bg,transparent);border:1px solid var(--border);border-radius:10px;padding:7px 9px;outline:none}
+.tk-add input:focus,.tk-pn input:focus,.tk-pn textarea:focus{border-color:var(--blue-500)}
+.tk-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.tk-main{display:flex;gap:8px}.tk-main input{flex:1;font-size:.95rem;padding:10px 12px}
+.tk-btn{border:none;background:var(--blue-500);color:#fff;border-radius:10px;padding:8px 16px;font-family:inherit;font-weight:700;cursor:pointer}.tk-ghost{border:1px solid var(--border);background:transparent;color:var(--text-2);border-radius:10px;padding:6px 11px;font-family:inherit;font-size:.78rem;cursor:pointer}.tk-ghost:hover{border-color:var(--blue-500);color:var(--blue-500)}
+.tk-tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}.tk-tab{border:1px solid var(--border);background:transparent;color:var(--text-2);border-radius:10px;padding:7px 14px;font-family:inherit;font-weight:600;cursor:pointer;white-space:nowrap}.tk-tab.on{background:var(--blue-500);border-color:var(--blue-500);color:#fff}
+.tk-sec{margin:16px 0 8px;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--text);cursor:pointer}.tk-sec small{color:var(--text-3);font-weight:500}.tk-sec .tk-bar{flex:1;margin:0;max-width:140px}
+.tk-i{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:14px;background:var(--card-bg,var(--bg,transparent));margin-bottom:8px;box-shadow:inset 4px 0 0 var(--pc,transparent);transition:.2s}.tk-i:hover{border-color:var(--blue-500)}
+.tk-l{display:flex;align-items:center;gap:10px;padding:10px 12px}.tk-c{width:22px;height:22px;border-radius:50%;border:2px solid var(--border);background:transparent;cursor:pointer;flex:none;color:#fff;font-size:.75rem;line-height:1}.tk-i.dn .tk-c{background:var(--green);border-color:var(--green)}
+.tk-m{flex:1;min-width:0}.tk-t{font-weight:600;color:var(--text);outline:none;word-break:break-word}.tk-i.dn .tk-t{text-decoration:line-through;color:var(--text-3)}
+.tk-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.tk-tag{font-size:.7rem;padding:2px 8px;border-radius:999px;background:var(--blue-50);color:var(--text-2);border:1px solid var(--border)}.tk-tag.bad{color:var(--red);border-color:var(--red)}.tk-tag.ok{color:var(--green);border-color:var(--green)}
+.tk-ic{border:none;background:transparent;cursor:pointer;font-size:1rem;opacity:.45;padding:4px}.tk-ic:hover,.tk-ic.on{opacity:1}
+.tk-pn{padding:4px 12px 12px;border-top:1px dashed var(--border)}.tk-sub{display:flex;align-items:center;gap:8px;padding:5px 0}.tk-sub .tk-c{width:17px;height:17px}.tk-sub.dn span{text-decoration:line-through;color:var(--text-3)}.tk-sub span{flex:1;font-size:.85rem;color:var(--text-2)}
+.tk-pn textarea{width:100%;min-height:54px;margin-top:8px;resize:vertical;box-sizing:border-box}.tk-gm{border:1px dashed var(--border);border-radius:14px;padding:12px;margin-bottom:14px}.tk-gm .tk-row{align-items:center}
+.tk-empty{text-align:center;color:var(--text-3);padding:36px 10px}
+</style>
+<script>
+(function(){
+const LN={ar:0,fr:1,en:2},lg=()=>LN[(typeof currentLang!=='undefined'&&currentLang)||'ar']||0;
+const D={today:['اليوم','Aujourd’hui','Today'],soon:['القادمة','À venir','Upcoming'],all:['كل المهام','Toutes','All'],done:['المنجزة','Terminées','Done'],ph:['اكتب مهمة جديدة…','Nouvelle tâche…','New task…'],add:['إضافة','Ajouter','Add'],inbox:['وارد','Boîte de réception','Inbox'],hi:['أولوية عالية','Priorité haute','High priority'],md:['متوسطة','Moyenne','Medium'],lo:['عادية','Normale','Normal'],r0:['بدون تكرار','Sans répétition','No repeat'],r1:['كل يوم','Chaque jour','Daily'],r2:['كل أسبوع','Chaque semaine','Weekly'],r3:['كل شهر','Chaque mois','Monthly'],over:['متأخرة','En retard','Overdue'],tm:['غداً','Demain','Tomorrow'],focus:['أولوياتك','Tes priorités','Your focus'],none:['لا مهام هنا ✨','Rien ici ✨','Nothing here ✨'],sub:['أضف مهمة فرعية ↵','Sous-tâche ↵','Add subtask ↵'],note:['ملاحظات…','Notes…','Notes…'],del:['حذف','Supprimer','Delete'],gm:['المجالات','Domaines','Areas'],gn:['اسم مجال جديد ↵','Nouveau domaine ↵','New area ↵'],q:['بحث…','Rechercher…','Search…'],left:['متبقية','restantes','left'],fin:['منجزة اليوم','faites aujourd’hui','done today'],clr:['مسح المنجزة','Vider','Clear done'],pr:['الأولوية','Priorité','Priority'],ng:['اليوم يومك — أنجز بتركيز','Ta journée, ton rythme','Your day, your pace']};
+const t=k=>D[k][lg()];
+const DG=[{id:'g1',name:'عمل',emoji:'💼',color:'#3b82f6'},{id:'g2',name:'دراسة',emoji:'📚',color:'#8b5cf6'},{id:'g3',name:'بيت',emoji:'🏠',color:'#f59e0b'},{id:'g4',name:'صحة',emoji:'💪',color:'#10b981'},{id:'g5',name:'شخصي',emoji:'✨',color:'#ec4899'}];
+if(typeof taskGroups==='undefined')window.taskGroups=null;
+let ST={v:'today',q:'',open:{},col:{},mg:false},root;
+const G=()=>{if((!Array.isArray(taskGroups)||!taskGroups.length)&&!window._tkGEdited)taskGroups=JSON.parse(JSON.stringify(DG));return Array.isArray(taskGroups)?taskGroups:[]};
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),TD=()=>ymd(new Date());
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const sv=()=>_saveImmediate('quickTasks'),sg=()=>_saveImmediate('taskGroups');
+const TK=()=>(quickTasks=quickTasks||[]);
+const grp=id=>G().find(g=>g.id===id);
+const rk={high:0,med:1};
+const sortT=a=>a.slice().sort((x,y)=>(y.focus?1:0)-(x.focus?1:0)||(rk[x.priority]??2)-(rk[y.priority]??2)||((x.dueDate||'9')<(y.dueDate||'9')?-1:1));
+function dueTag(x){if(!x.dueDate)return'';const td=TD();let c='',s;if(x.dueDate<td){c='bad';s=t('over')+' · '+pd(x.dueDate).toLocaleDateString(['ar','fr','en'][lg()],{day:'numeric',month:'short'})}else if(x.dueDate===td)s='📅 '+t('today');else if(x.dueDate===addD(td,1))s='📅 '+t('tm');else s='📅 '+pd(x.dueDate).toLocaleDateString(['ar','fr','en'][lg()],{day:'numeric',month:'short'});return`<span class="tk-tag ${c}">${s}</span>`}
+function item(x){
+  const g=grp(x.group),subs=x.subs||[],sd=subs.filter(s=>s.done).length,open=ST.open[x.id],pc=x.priority==='high'?'var(--red)':x.priority==='med'?'#f59e0b':'transparent';
+  const rp=x.repeat?`<span class="tk-tag">🔁 ${t('r'+x.repeat)}${x.streak?' · '+x.streak:''}</span>`:'';
+  let h=`<div class="tk-i ${x.done?'dn':''}" data-id="${x.id}" style="--pc:${pc}"><div class="tk-l"><button class="tk-c" data-a="tog">${x.done?'✓':''}</button><div class="tk-m"><div class="tk-t" contenteditable="true" data-a="edit">${esc(x.text)}</div><div class="tk-meta">${g?`<span class="tk-tag" style="border-color:${g.color};color:${g.color}">${g.emoji} ${esc(g.name)}</span>`:''}${dueTag(x)}${subs.length?`<span class="tk-tag ${sd===subs.length?'ok':''}">☑ ${sd}/${subs.length}</span>`:''}${rp}${x.note?'<span class="tk-tag">📝</span>':''}</div></div><button class="tk-ic ${x.focus?'on':''}" data-a="star" title="${t('focus')}">⭐</button><button class="tk-ic" data-a="open">${open?'⌃':'⌄'}</button></div>`;
+  if(open){
+    h+=`<div class="tk-pn">${subs.map(s=>`<div class="tk-sub ${s.done?'dn':''}" data-sid="${s.id}"><button class="tk-c" data-a="stog">${s.done?'✓':''}</button><span>${esc(s.text)}</span><button class="tk-ic" data-a="sdel">✕</button></div>`).join('')}<input data-a="sadd" placeholder="${t('sub')}" style="width:100%;box-sizing:border-box;margin-top:4px"><textarea data-a="note" placeholder="${t('note')}">${esc(x.note||'')}</textarea><div class="tk-row"><select data-a="grp"><option value="">📥 ${t('inbox')}</option>${G().map(g=>`<option value="${g.id}" ${g.id===x.group?'selected':''}>${g.emoji} ${esc(g.name)}</option>`).join('')}</select><select data-a="pri">${['none','med','high'].map(p=>`<option value="${p}" ${(x.priority||'none')===p?'selected':''}>${t(p==='high'?'hi':p==='med'?'md':'lo')}</option>`).join('')}</select><input type="date" data-a="due" value="${x.dueDate||''}"><select data-a="rep">${['','1','2','3'].map(r=>`<option value="${r}" ${(x.repeat||'')===r?'selected':''}>${t('r'+(r||0))}</option>`).join('')}</select><button class="tk-ghost" data-a="del" style="color:var(--red)">🗑 ${t('del')}</button></div></div>`}
+  return h+'</div>'}
+function nextDue(x){const td=TD(),st={'1':1,'2':7}[x.repeat];let d=x.dueDate||td;if(x.repeat==='3'){do{const o=pd(d);o.setMonth(o.getMonth()+1);d=ymd(o)}while(d<=td)}else{do{d=addD(d,st)}while(d<=td)}return d}
+function list(){
+  const td=TD(),q=ST.q.trim().toLowerCase(),all=TK().filter(x=>!q||(x.text||'').toLowerCase().includes(q)||(x.subs||[]).some(s=>s.text.toLowerCase().includes(q)));
+  const open=all.filter(x=>!x.done);let h='';
+  if(ST.v==='today'){const a=sortT(open.filter(x=>x.focus||(x.dueDate&&x.dueDate<=td)));
+    const f=a.filter(x=>x.focus),r=a.filter(x=>!x.focus);
+    if(f.length)h+=`<div class="tk-sec">⭐ ${t('focus')}</div>`+f.map(item).join('');
+    if(r.length)h+=`<div class="tk-sec">📅 ${t('today')}</div>`+r.map(item).join('');
+    if(!a.length)h=`<div class="tk-empty">${t('none')}</div>`}
+  else if(ST.v==='soon'){const a=sortT(open.filter(x=>x.dueDate&&x.dueDate>td)).sort((x,y)=>x.dueDate<y.dueDate?-1:1);let last='';
+    a.forEach(x=>{if(x.dueDate!==last){last=x.dueDate;h+=`<div class="tk-sec">${dueTag({dueDate:x.dueDate}).replace(/<[^>]+>/g,'')}</div>`}h+=item(x)});if(!a.length)h=`<div class="tk-empty">${t('none')}</div>`}
+  else if(ST.v==='all'){[...G(),{id:'',name:t('inbox'),emoji:'📥',color:'#94a3b8'}].forEach(g=>{const ts=all.filter(x=>(x.group||'')===g.id),o=ts.filter(x=>!x.done);if(!ts.length&&g.id==='')return;
+      const p=ts.length?Math.round((ts.length-o.length)/ts.length*100):0,c=ST.col[g.id];
+      h+=`<div class="tk-sec" data-g="${g.id}"><span>${c?'▸':'▾'} ${g.emoji} ${esc(g.name)}</span><small>${o.length} ${t('left')}</small><div class="tk-bar"><i style="width:${p}%;background:${g.color}"></i></div></div>`;if(!c)h+=sortT(o).map(item).join('')});if(!all.length)h=`<div class="tk-empty">${t('none')}</div>`}
+  else{const a=all.filter(x=>x.done).sort((x,y)=>(y.doneAt||0)-(x.doneAt||0));h=a.length?`<div style="text-align:end"><button class="tk-ghost" data-a="clr">🧹 ${t('clr')}</button></div>`+a.map(item).join(''):`<div class="tk-empty">${t('none')}</div>`}
+  return h}
+function gm(){return`<div class="tk-gm">${G().map(g=>`<div class="tk-row" data-gid="${g.id}"><input data-a="gemo" value="${esc(g.emoji)}" style="width:46px;text-align:center"><input data-a="gnm" value="${esc(g.name)}" style="flex:1"><input type="color" data-a="gcol" value="${g.color}" style="width:42px;padding:2px"><button class="tk-ghost" data-a="gdel" style="color:var(--red)">✕</button></div>`).join('')}<div class="tk-row"><input data-a="gadd" placeholder="${t('gn')}" style="flex:1"></div></div>`}
+function render(){
+  if(!root)return;const td=TD(),op=TK().filter(x=>!x.done),tot=TK().length,dn=tot-op.length;
+  const od=op.filter(x=>x.dueDate&&x.dueDate<td).length,tdy=op.filter(x=>x.focus||(x.dueDate&&x.dueDate<=td)).length;
+  const dt=TK().filter(x=>x.doneAt&&ymd(new Date(x.doneAt))===td).length;
+  root.querySelector('#tkSt').innerHTML=`<span class="tk-chip">📅 <b>${tdy}</b> ${t('today')}</span>${od?`<span class="tk-chip" style="color:var(--red)">⚠️ <b>${od}</b> ${t('over')}</span>`:''}<span class="tk-chip">✅ <b>${dt}</b> ${t('fin')}</span>`;
+  root.querySelector('#tkBar').style.width=(tot?Math.round(dn/tot*100):0)+'%';
+  root.querySelectorAll('.tk-tab').forEach(b=>b.classList.toggle('on',b.dataset.v===ST.v));
+  root.querySelector('#tkGm').innerHTML=ST.mg?gm():'';
+  root.querySelector('#tkList').innerHTML=list()}
+function shell(){
+  root=document.getElementById('tkApp');if(!root)return;root.className='tk';
+  const gs=()=>`<option value="">📥 ${t('inbox')}</option>`+G().map(g=>`<option value="${g.id}">${g.emoji} ${esc(g.name)}</option>`).join('');
+  root.innerHTML=`<div class="tk-hd"><div><h2>✅ ${['المهام','Tâches','Tasks'][lg()]}</h2><small>${t('ng')} · ${new Date().toLocaleDateString(['ar','fr','en'][lg()],{weekday:'long',day:'numeric',month:'long'})}</small></div><div class="tk-st" id="tkSt"></div></div>
+  <div class="tk-bar"><i id="tkBar"></i></div>
+  <div class="tk-add"><div class="tk-main"><input id="tkNew" placeholder="${t('ph')}"><button class="tk-btn" data-a="add">${t('add')}</button></div><div class="tk-row"><select id="tkNg">${gs()}</select><select id="tkNp"><option value="none">${t('lo')}</option><option value="med">${t('md')}</option><option value="high">${t('hi')}</option></select><input type="date" id="tkNd"><select id="tkNr">${['','1','2','3'].map(r=>`<option value="${r}">${t('r'+(r||0))}</option>`).join('')}</select></div></div>
+  <div class="tk-tabs">${['today','soon','all','done'].map(v=>`<button class="tk-tab" data-v="${v}" data-a="tab">${t(v)}</button>`).join('')}<input id="tkQ" placeholder="${t('q')}" style="margin-inline-start:auto;min-width:110px;font-family:inherit;font-size:.82rem;border:1px solid var(--border);border-radius:10px;padding:6px 10px;background:transparent;color:var(--text)"><button class="tk-ghost" data-a="gmt">⚙️ ${t('gm')}</button></div><div id="tkGm"></div><div id="tkList"></div>`;
+  render()}
+function ensureG(){if(!Array.isArray(taskGroups)||!taskGroups.length&&!window._tkGEdited)taskGroups=JSON.parse(JSON.stringify(DG))}
+function find(el){const i=el.closest('[data-id]');return i?TK().find(x=>String(x.id)===i.dataset.id):null}
+function onAct(e){
+  const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,x=find(el);
+  if(a==='tab'){ST.v=el.dataset.v;return render()}
+  if(a==='gmt'){ST.mg=!ST.mg;return render()}
+  if(a==='add')return add();
+  if(a==='clr'){TK();quickTasks=quickTasks.filter(y=>!y.done);sv();return render()}
+  if(!x)return;
+  if(a==='tog'){toggle(x)}else if(a==='star'){if(!x.focus&&TK().filter(y=>y.focus&&!y.done).length>=3){try{showToast('⭐ max 3')}catch(_){}return}x.focus=!x.focus;sv()}
+  else if(a==='open'){ST.open[x.id]=!ST.open[x.id]}
+  else if(a==='del'){quickTasks=quickTasks.filter(y=>y!==x);sv()}
+  else if(a==='stog'){const s=x.subs.find(z=>String(z.id)===el.closest('[data-sid]').dataset.sid);s.done=!s.done;if(x.subs.every(z=>z.done)&&!x.done)toggle(x,true);else sv()}
+  else if(a==='sdel'){x.subs=x.subs.filter(z=>String(z.id)!==el.closest('[data-sid]').dataset.sid);sv()}
+  else return;
+  render()}
+function toggle(x,force){
+  if(!x.done&&x.repeat){x.dueDate=nextDue(x);(x.subs||[]).forEach(s=>s.done=false);x.streak=(x.streak||0)+1;x.doneAt=Date.now();try{showToast('🔁 ✓')}catch(_){}}
+  else{x.done=!x.done;x.doneAt=x.done?Date.now():null;if(x.done){x.focus=false;(x.subs||[]).forEach(s=>s.done=true);try{showToast('🎉 ✓')}catch(_){}}}
+  sv();try{renderGamificationBar(true)}catch(_){}}
+function add(){
+  const i=root.querySelector('#tkNew'),v=i.value.trim();if(!v){i.focus();return}
+  TK().unshift({id:Date.now(),text:v,done:false,createdAt:Date.now(),priority:root.querySelector('#tkNp').value,dueDate:root.querySelector('#tkNd').value||null,group:root.querySelector('#tkNg').value,subs:[],note:'',repeat:root.querySelector('#tkNr').value,focus:false});
+  i.value='';sv();ST.v=ST.v==='done'?'all':ST.v;render();i.focus()}
+function onChange(e){
+  const el=e.target,a=el.dataset.a;if(!a)return;const x=find(el);
+  if(x){if(a==='grp')x.group=el.value;else if(a==='pri')x.priority=el.value;else if(a==='due')x.dueDate=el.value||null;else if(a==='rep')x.repeat=el.value;else return;sv();return render()}
+  const gi=el.closest('[data-gid]');if(gi){const g=grp(gi.dataset.gid);if(!g)return;if(a==='gemo')g.emoji=el.value||'📁';else if(a==='gnm')g.name=el.value.trim()||g.name;else if(a==='gcol')g.color=el.value;else return;window._tkGEdited=1;sg();render()}}
+function onKey(e){
+  const el=e.target,a=el.dataset.a;
+  if(e.key==='Enter'&&el.id==='tkNew'){e.preventDefault();return add()}
+  if(e.key==='Enter'&&a==='edit'){e.preventDefault();return el.blur()}
+  if(e.key==='Enter'&&a==='sadd'&&el.value.trim()){const x=find(el);x.subs=x.subs||[];x.subs.push({id:Date.now(),text:el.value.trim(),done:false});if(x.done){x.done=false}sv();render();const n=root.querySelector(`[data-id="${x.id}"] [data-a="sadd"]`);n&&n.focus()}
+  if(e.key==='Enter'&&a==='gadd'&&el.value.trim()){ensureG();taskGroups.push({id:'g'+Date.now(),name:el.value.trim(),emoji:'📁',color:'#6366f1'});window._tkGEdited=1;sg();render()}}
+function onOut(e){
+  const el=e.target,a=el.dataset.a,x=find(el);
+  if(a==='edit'&&x){const v=el.textContent.trim();if(v&&v!==x.text){x.text=v;sv()}else if(!v)el.textContent=x.text}
+  if(a==='note'&&x&&x.note!==el.value){x.note=el.value;sv();render()}}
+function init(){
+  shell();if(!root||root._b)return;root._b=1;
+  root.addEventListener('click',e=>{const s=e.target.closest('[data-g]');if(s&&!e.target.closest('[data-a]')){ST.col[s.dataset.g]=!ST.col[s.dataset.g];return render()}onAct(e)});
+  root.addEventListener('change',onChange);root.addEventListener('keydown',onKey);root.addEventListener('focusout',onOut);
+  root.addEventListener('input',e=>{if(e.target.id==='tkQ'){ST.q=e.target.value;root.querySelector('#tkList').innerHTML=list()}});
+  root.addEventListener('click',e=>{const el=e.target.closest('[data-a="gdel"]');if(!el)return;ensureG();const id=el.closest('[data-gid]').dataset.gid;taskGroups=taskGroups.filter(g=>g.id!==id);TK().forEach(x=>{if(x.group===id)x.group=''});window._tkGEdited=1;sg();sv();render()})}
+window.renderWeekly=function(){render()};window.renderQuickTasks=function(){render()};
+const _sl=window.setLang;if(typeof _sl==='function')window.setLang=function(){const r=_sl.apply(this,arguments);try{shell()}catch(_){}return r};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+init();
+})();
+</script>
+
 </body>
 </html>
